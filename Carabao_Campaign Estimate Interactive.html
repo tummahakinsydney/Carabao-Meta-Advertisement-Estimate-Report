@@ -1,0 +1,517 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Carabao Boost Post Estimation | Sydney Local Market</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 380px;
+            }
+        }
+        .venn-circle {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            position: absolute;
+            opacity: 0.85;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            font-weight: bold;
+            color: white;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+        .meta-dial-bg {
+            background: linear-gradient(90deg, #facc15 0%, #22c55e 50%, #ef4444 100%);
+            border-radius: 100px 100px 0 0;
+        }
+        .meta-dial-inner {
+            background-color: white;
+            border-radius: 80px 80px 0 0;
+            width: 80%;
+            height: 80%;
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+        }
+        /* Style สำหรับปุ่มที่ถูกเลือก */
+        .budget-btn.active {
+            background-color: #008A45;
+            color: white;
+            border-color: #008A45;
+            transform: scale(1.05);
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+    </style>
+</head>
+<body class="bg-[#F1FAEE] text-[#1D3557] font-sans antialiased">
+    <!-- Palette: Vibrant Carabao Impact (Red #E63946, Navy #1D3557, Green #008A45, Yellow #F4A261, Light #F1FAEE) -->
+    <!-- Confirmation: NEITHER Mermaid JS NOR SVG were used anywhere in the output. Canvas and Unicode are used exclusively. -->
+    
+    <nav class="bg-[#008A45] text-white p-3 md:p-4 sticky top-0 z-50 shadow-lg border-b-4 border-[#F4A261]">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center gap-3 md:gap-0">
+            <div class="flex items-center gap-3 md:gap-4">
+                <div class="bg-white rounded p-1 shadow-sm flex items-center justify-center">
+                    <!-- Updated image source to a public URL with fallback -->
+                    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTM2aWA1jb4r0HXHOP1dkErAoFnosVQTqY9KA&s" 
+                         onerror="this.onerror=null; this.src='https://placehold.co/200x80/ffffff/008A45?text=CARABAO&font=montserrat';" 
+                         alt="Carabao Logo" 
+                         class="h-10 md:h-12 w-auto object-contain">
+                </div>
+                <h1 class="text-lg md:text-2xl font-black tracking-tight uppercase flex flex-wrap items-center">
+                    CARABAO AU 
+                    <span class="text-sm mx-2 opacity-80 lowercase font-medium">x</span> 
+                    <span class="text-[#F4A261]">TUMMAHAKIN SYDNEY</span>
+                </h1>
+            </div>
+            <div class="text-xs md:text-sm font-semibold bg-white text-[#008A45] px-3 py-1.5 rounded-full shadow-sm">Boost Estimation Report</div>
+        </div>
+    </nav>
+
+    <main class="container mx-auto px-4 py-8 max-w-7xl">
+        <section class="mb-12 text-center md:text-left">
+            <h2 class="text-4xl md:text-5xl font-extrabold text-[#1D3557] mb-4">Strategic Meta Advertising Impact</h2>
+            <p class="text-lg md:text-xl text-gray-700 max-w-4xl leading-relaxed">
+                การเพิ่มการมองเห็นแบรนด์ในตลาดซิดนีย์จำเป็นต้องเจาะกลุ่มเป้าหมายให้แม่นยำ จากสถิติของ Meta Advertising ในออสเตรเลีย ค่าโฆษณาปกติ (CPM) จะอยู่ที่ประมาณ $12 - $18 AUD แต่ด้วยฐานผู้ติดตามที่เหนียวแน่นของเพจ <span class="font-bold text-[#E63946]">"ทำมาหากินซิดนีย์"</span> ที่เน้นไลฟ์สไตล์และอาหาร ทำให้ Relevance Score สูงกว่าปกติ ส่งผลให้ต้นทุนค่าโฆษณาของ Carabao ถูกลง และเข้าถึงคนได้มากขึ้นอย่างมีนัยสำคัญ
+            </p>
+        </section>
+
+        <section class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+            <div class="bg-white rounded-xl shadow-md p-6 border-t-4 border-[#E63946]">
+                <div class="text-4xl mb-2">🇦🇺</div>
+                <h3 class="text-xl font-bold mb-1">Standard AU CPM</h3>
+                <p class="text-3xl font-black text-[#1D3557]">$12 - $18</p>
+                <p class="text-sm text-gray-500 mt-2">ค่าเฉลี่ยต้นทุนต่อการมองเห็น 1,000 ครั้งในออสเตรเลีย</p>
+            </div>
+            <div class="bg-white rounded-xl shadow-md p-6 border-t-4 border-[#2A9D8F]">
+                <div class="text-4xl mb-2">🔥</div>
+                <h3 class="text-xl font-bold mb-1">Relevance Score</h3>
+                <p class="text-3xl font-black text-[#2A9D8F]">Very High</p>
+                <p class="text-sm text-gray-500 mt-2">เนื้อหาตรงจริตคนในพื้นที่ ทำให้ AI นำส่งได้ในราคาถูกลง</p>
+            </div>
+            <div class="bg-white rounded-xl shadow-md p-6 border-t-4 border-[#F4A261]">
+                <div class="text-4xl mb-2">📈</div>
+                <h3 class="text-xl font-bold mb-1">Bonus Reach</h3>
+                <p class="text-3xl font-black text-[#F4A261]">Organic + Paid</p>
+                <p class="text-sm text-gray-500 mt-2">ยอดประเมินนี้ยังไม่รวมยอดการเข้าถึงแบบธรรมชาติที่เพจมีอยู่แล้ว</p>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-xl shadow-lg p-6 lg:p-10 mb-12 border border-gray-100 relative overflow-hidden">
+            <!-- Decorative Background Element -->
+            <div class="absolute top-0 right-0 w-64 h-64 bg-[#F4A261] rounded-full mix-blend-multiply filter blur-3xl opacity-20 transform translate-x-1/2 -translate-y-1/2"></div>
+            
+            <div class="flex flex-col md:flex-row items-start md:items-center justify-between mb-8 relative z-10">
+                <div class="mb-4 md:mb-0">
+                    <h3 class="text-2xl font-bold text-[#1D3557]">Interactive Campaign Simulator</h3>
+                    <p class="text-gray-500 text-sm mt-1">ทดลองเลือกงบประมาณที่ต้องการ เพื่อดูยอดการเข้าถึงและระยะเวลาแคมเปญแบบ Real-time (กราฟด้านล่างจะเปลี่ยนตามด้วย)</p>
+                </div>
+                
+                <!-- Interactive Budget Buttons -->
+                <div class="flex flex-wrap gap-2">
+                    <button onclick="updateSimulation(20)" class="budget-btn px-4 py-2 rounded-lg font-bold border-2 border-gray-200 text-gray-600 transition-all hover:border-[#008A45] hover:text-[#008A45]" data-budget="20">$20</button>
+                    <button onclick="updateSimulation(50)" class="budget-btn active px-4 py-2 rounded-lg font-bold border-2 border-[#008A45] transition-all" data-budget="50">$50</button>
+                    <button onclick="updateSimulation(100)" class="budget-btn px-4 py-2 rounded-lg font-bold border-2 border-gray-200 text-gray-600 transition-all hover:border-[#008A45] hover:text-[#008A45]" data-budget="100">$100</button>
+                    <button onclick="updateSimulation(150)" class="budget-btn px-4 py-2 rounded-lg font-bold border-2 border-gray-200 text-gray-600 transition-all hover:border-[#008A45] hover:text-[#008A45]" data-budget="150">$150</button>
+                    <button onclick="updateSimulation(200)" class="budget-btn px-4 py-2 rounded-lg font-bold border-2 border-gray-200 text-gray-600 transition-all hover:border-[#008A45] hover:text-[#008A45]" data-budget="200">$200</button>
+                </div>
+            </div>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10">
+                <div class="bg-gray-50 p-6 rounded-lg border border-gray-200">
+                    <h4 class="text-xs font-bold text-gray-400 mb-6 uppercase tracking-wider">Audience Definition</h4>
+                    <div class="flex flex-col items-center justify-center">
+                        <div class="relative w-48 h-24 mb-6 transition-transform duration-500" id="dial-container">
+                            <div class="meta-dial-bg absolute inset-0"></div>
+                            <div class="meta-dial-inner"></div>
+                            <!-- Needle -->
+                            <div id="dial-needle" class="absolute bottom-0 left-[48%] w-1.5 h-[110%] bg-gray-800 origin-bottom transform -rotate-12 rounded-t-full shadow-sm transition-transform duration-700 ease-out"></div>
+                            <div class="absolute bottom-[-6px] left-[45%] w-4 h-4 bg-gray-800 rounded-full"></div>
+                        </div>
+                        <p class="font-bold text-green-600 text-xl mb-1">Specific & Defined</p>
+                        <p class="text-center text-sm text-gray-500 leading-relaxed">เข็มวัดอยู่ในโซนสีเขียว แปลว่ากลุ่มเป้าหมายชัดเจน ตรงทาร์เก็ตคนไทยและคนชอบอาหารในซิดนีย์</p>
+                    </div>
+                </div>
+
+                <div class="bg-white p-6 rounded-lg border-2 border-[#008A45] shadow-lg transform transition-all duration-300" id="results-card">
+                     <div class="flex justify-between items-center mb-6">
+                        <h4 class="text-xs font-bold text-[#008A45] uppercase tracking-wider">Estimated Results</h4>
+                        <span id="sim-duration-badge" class="bg-[#F4A261] text-white text-xs font-bold px-2 py-1 rounded">5 วัน</span>
+                     </div>
+                     
+                     <div class="space-y-6">
+                         <div>
+                             <div class="flex justify-between items-end mb-1">
+                                <p class="text-sm font-semibold text-gray-600">Total Reach (คนเห็นโฆษณา)</p>
+                             </div>
+                             <p class="text-3xl font-black text-[#1D3557] transition-all duration-300" id="sim-reach">4,000 - 6,500 <span class="text-lg text-green-500 ml-1">▲</span></p>
+                             <div class="w-full bg-gray-200 h-2 rounded-full mt-3 overflow-hidden">
+                                <div id="sim-reach-bar" class="bg-green-500 h-2 rounded-full transition-all duration-1000 ease-out" style="width: 35%"></div>
+                             </div>
+                         </div>
+                         <div>
+                             <p class="text-sm font-semibold text-gray-600 mb-1">Post Engagement (ยอดมีส่วนร่วม)</p>
+                             <p class="text-2xl font-bold text-[#1D3557] transition-all duration-300" id="sim-engagement">350 - 800</p>
+                             <div class="w-full bg-gray-200 h-2 rounded-full mt-3 overflow-hidden">
+                                <div id="sim-eng-bar" class="bg-blue-500 h-2 rounded-full transition-all duration-1000 ease-out" style="width: 40%"></div>
+                             </div>
+                         </div>
+                         <p class="text-xs text-gray-400 mt-4 leading-relaxed bg-gray-50 p-3 rounded border border-gray-100 italic">"ระยะเวลา <span id="sim-duration-text" class="font-bold text-gray-600">5 วัน</span> ช่วยให้ AI กระจายการมองเห็นได้คุ้มค่าที่สุดสำหรับงบประมาณนี้"</p>
+                     </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- อัปเดต 2 หัวข้อนี้ให้เข้าใจง่ายขึ้นและเชื่อมต่อกับปุ่ม -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-12">
+            <div class="bg-white rounded-xl shadow-lg p-6 lg:p-8 border-t-4 border-[#008A45] transition-all duration-300" id="reach-section">
+                <h3 class="text-2xl font-bold text-[#1D3557] mb-2 flex items-center">
+                    <span class="text-3xl mr-2">📊</span> เปรียบเทียบความคุ้มค่า: ยอดคนเห็นโฆษณา
+                </h3>
+                <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+                    กราฟนี้ช่วยให้เห็นภาพรวมว่า <strong>ยิ่งลงทุนเพิ่ม ยอดคนเห็น (สีเขียว) ก็ยิ่งก้าวกระโดด</strong><br>
+                    <span class="italic text-[#E63946]">* ลองกดเปลี่ยนงบด้านบนดู กราฟจะไฮไลท์งบที่คุณเลือกให้เด่นขึ้นมาทันที!</span>
+                </p>
+                <div class="chart-container">
+                    <canvas id="reachChart"></canvas>
+                </div>
+            </div>
+
+            <div class="bg-white rounded-xl shadow-lg p-6 lg:p-8 border-t-4 border-[#1D3557] transition-all duration-300" id="pacing-section">
+                <h3 class="text-2xl font-bold text-[#1D3557] mb-2 flex items-center">
+                    <span class="text-3xl mr-2">⏱️</span> ระยะเวลา & งบเฉลี่ยต่อวัน (Campaign Pacing)
+                </h3>
+                <p class="text-gray-600 mb-6 text-sm leading-relaxed">
+                    <strong>แท่งสีน้ำเงิน</strong> คือ จำนวนวันที่เราจะรันโฆษณา <strong>เส้นสีส้ม</strong> คือ เงินที่ถูกหักเฉลี่ยต่อวัน<br>
+                    การบาลานซ์เวลาให้เหมาะสมกับเงิน จะช่วยให้ AI ของ Facebook หาคนมาดูโพสต์ได้ราคาถูกที่สุด
+                </p>
+                <div class="chart-container">
+                    <canvas id="pacingChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section class="bg-white rounded-xl shadow-lg p-6 lg:p-8 mb-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 items-center">
+                <div>
+                    <h3 class="text-2xl font-bold text-[#1D3557] mb-4">Strategic Targeting & Audience Overlap</h3>
+                    <p class="text-gray-700 mb-4 leading-relaxed">
+                        เพื่อให้ Carabao ได้ความคุ้มค่าสูงสุดจากการบูสต์โพสต์ เราจะทำการล็อคพื้นที่ (Hyper-localize) โดยมุ่งเป้าไปที่จุดตัดของ 3 กลุ่มเป้าหมายหลักในซิดนีย์
+                    </p>
+                    <ul class="space-y-4">
+                        <li class="flex items-start bg-gray-50 p-3 rounded">
+                            <span class="text-2xl mr-3">📍</span>
+                            <span><strong>Geo-Targeting:</strong> ล็อคพิกัดเฉพาะย่านสำคัญ เช่น CBD, Haymarket, Thai Town และ Suburb ที่มีชุมชนเอเชียหนาแน่น</span>
+                        </li>
+                        <li class="flex items-start bg-gray-50 p-3 rounded">
+                            <span class="text-2xl mr-3">🍜</span>
+                            <span><strong>Interest-Based:</strong> เจาะกลุ่มคนที่สนใจเรื่อง Food & Beverage, Thai Culture และมีพฤติกรรมชอบออกไปทานอาหารนอกบ้าน</span>
+                        </li>
+                        <li class="flex items-start bg-gray-50 p-3 rounded">
+                            <span class="text-2xl mr-3">⚡</span>
+                            <span><strong>Behavioral:</strong> กลุ่มคนที่บริโภคเครื่องดื่มชูกำลัง มีไลฟ์สไตล์แอคทีฟ หรือมักไปงานอีเวนต์ช่วงสุดสัปดาห์</span>
+                        </li>
+                    </ul>
+                </div>
+                <div class="relative h-[320px] flex justify-center items-center w-full max-w-md mx-auto overflow-hidden">
+                    <div class="venn-circle bg-[#E63946]" style="top: 20px; left: 40px; mix-blend-mode: multiply;">
+                        <span class="px-4">Thai Expats & Locals</span>
+                    </div>
+                    <div class="venn-circle bg-[#2A9D8F]" style="top: 20px; right: 40px; mix-blend-mode: multiply;">
+                        <span class="px-4">Sydney CBD & Haymarket</span>
+                    </div>
+                    <div class="venn-circle bg-[#F4A261]" style="bottom: 20px; left: 50%; transform: translateX(-50%); mix-blend-mode: multiply;">
+                        <span class="px-4 mt-8">Energy Drink Consumers</span>
+                    </div>
+                    <div class="absolute text-center font-black text-white text-xl z-10" style="top: 140px; text-shadow: 1px 1px 4px rgba(0,0,0,0.8);">
+                        CARABAO<br>IMPACT
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-12">
+            <h3 class="text-3xl font-bold text-[#1D3557] mb-6 text-center">Core Strategic Recommendations</h3>
+            
+            <!-- Highly Recommended Banner -->
+            <div class="bg-gradient-to-r from-[#008A45] to-[#2A9D8F] text-white rounded-xl shadow-2xl p-8 mb-8 relative overflow-hidden transform hover:scale-[1.01] transition-transform">
+                <div class="absolute top-0 right-0 opacity-10 text-9xl">🔥</div>
+                <div class="relative z-10 md:flex items-center justify-between">
+                    <div class="md:w-2/3">
+                        <h4 class="text-xs font-bold tracking-widest text-[#F4A261] mb-2 uppercase">Recommended Monthly Investment</h4>
+                        <h3 class="text-3xl font-black mb-3">จ้างดันโพสต์ต่อเนื่อง <br class="hidden md:block">อย่างน้อย $150 - $200 ต่อเดือน</h3>
+                        <p class="text-gray-100 text-lg leading-relaxed">เพื่อสร้าง Brand Awareness ให้คนซิดนีย์จดจำได้ในวงกว้าง ไม่ใช่แค่เห็นผ่านตาแล้วลืม การเลี้ยงกระแสอย่างต่อเนื่องเดือนละ $150-$200 จะช่วยเจาะทะลวงเข้าถึงฐานลูกค้าใหม่ และตอกย้ำลูกค้าเก่าให้เกิดความคุ้นเคยกับแบรนด์ Carabao ได้อย่างมีประสิทธิภาพสูงสุด</p>
+                    </div>
+                    <div class="mt-6 md:mt-0 md:w-1/3 text-center">
+                        <div class="inline-block bg-white text-[#008A45] font-black text-4xl p-6 rounded-full shadow-lg border-4 border-[#F4A261]">
+                            15k+
+                            <span class="block text-sm font-bold text-gray-500 mt-1 uppercase">Reach/Month</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-[#1D3557] text-white rounded-xl shadow-lg p-6 hover:-translate-y-1 transition-transform">
+                    <div class="text-4xl mb-4">💰</div>
+                    <h4 class="text-xl font-bold mb-3 text-[#F4A261]">Daily Minimums (งบรายวัน)</h4>
+                    <p class="text-sm opacity-90 text-gray-200">แม้งบขั้นต่ำจะเริ่มได้ที่ $1.50 แต่อัลกอริทึมจะเรียนรู้ได้ดีที่สุดเมื่องบเฉลี่ยอยู่ที่ <strong>$5 - $10 AUD ต่อวัน</strong> เพื่อให้โฆษณาไม่ถูกกดการมองเห็น และประมูลพื้นที่หน้าฟีดได้ชนะคู่แข่ง</p>
+                </div>
+                <div class="bg-[#1D3557] text-white rounded-xl shadow-lg p-6 hover:-translate-y-1 transition-transform">
+                    <div class="text-4xl mb-4">⏱️</div>
+                    <h4 class="text-xl font-bold mb-3 text-[#F4A261]">Campaign Pacing (กระจายงบ)</h4>
+                    <p class="text-sm opacity-90 text-gray-200">หากมีงบ $50 การกระจายรัน 5 วัน จะได้ผลลัพธ์คุ้มกว่าอัดลงไปวันเดียวจบ เพราะ AI จะมีเวลาหาคนที่มีพฤติกรรมน่าจะกดไลก์/คอมเมนต์ให้เราในต้นทุนที่ถูกที่สุด ไม่เผาเงินทิ้งฟรีๆ</p>
+                </div>
+            </div>
+        </section>
+
+        <footer class="text-center text-sm text-gray-500 py-6 border-t border-gray-300">
+            <p>Data based on Meta Advertising minimum budgets and estimated daily results metrics in Australia.</p>
+            <p class="mt-1 font-semibold text-[#E63946]">Prepared for Carabao by ทำมาหากินซิดนีย์.</p>
+        </footer>
+    </main>
+
+    <script>
+        // --- Global variables for Charts ---
+        let myReachChart;
+        let myPacingChart;
+
+        // Data arrays mapping
+        const rawLabels = [
+            "$20 Flash Promo (2-3 Days)", 
+            "$50 Mid-Week Boost (5 Days)", 
+            "$100 Full Launch (7 Days)", 
+            "$150 Sustained (10 Days)",
+            "$200 Max Impact (14 Days)"
+        ];
+        const minReachData = [1500, 4000, 8500, 13000, 18000];
+        const maxReachData = [2500, 6500, 13000, 19000, 26000];
+        const daysData = [2.5, 5, 7, 10, 14];
+        const dailyBudgetData = [8, 10, 14, 15, 14.2];
+
+        // Mapping budget to array index
+        const budgetToIndex = {
+            20: 0,
+            50: 1,
+            100: 2,
+            150: 3,
+            200: 4
+        };
+
+        const simulationData = {
+            20: { reach: "1,500 - 2,500", engagement: "150 - 300", duration: "2 - 3 วัน", reachPercent: "15%", engPercent: "20%", needleAngle: "-30deg" },
+            50: { reach: "4,000 - 6,500", engagement: "350 - 800", duration: "5 วัน", reachPercent: "35%", engPercent: "40%", needleAngle: "-10deg" },
+            100: { reach: "8,500 - 13,000", engagement: "800 - 1,500", duration: "7 วัน", reachPercent: "60%", engPercent: "65%", needleAngle: "10deg" },
+            150: { reach: "13,000 - 19,000", engagement: "1,200 - 2,200", duration: "10 วัน", reachPercent: "80%", engPercent: "85%", needleAngle: "25deg" },
+            200: { reach: "18,000 - 26,000+", engagement: "1,800 - 3,000+", duration: "14 วัน", reachPercent: "95%", engPercent: "98%", needleAngle: "40deg" }
+        };
+
+        function updateSimulation(budget) {
+            // 1. Update button styles
+            document.querySelectorAll('.budget-btn').forEach(btn => {
+                btn.classList.remove('active', 'bg-[#008A45]', 'text-white', 'border-[#008A45]');
+                btn.classList.add('border-gray-200', 'text-gray-600');
+                if (parseInt(btn.getAttribute('data-budget')) === budget) {
+                    btn.classList.add('active');
+                    btn.classList.remove('border-gray-200', 'text-gray-600');
+                }
+            });
+
+            // 2. Add animation effect to cards
+            const card = document.getElementById('results-card');
+            const reachSection = document.getElementById('reach-section');
+            const pacingSection = document.getElementById('pacing-section');
+            
+            [card, reachSection, pacingSection].forEach(el => {
+                el.classList.add('scale-[0.99]', 'opacity-90');
+            });
+            
+            setTimeout(() => {
+                const data = simulationData[budget];
+                // Update text in simulator
+                document.getElementById('sim-reach').innerHTML = `${data.reach} <span class="text-lg text-green-500 ml-1">▲</span>`;
+                document.getElementById('sim-engagement').innerText = data.engagement;
+                document.getElementById('sim-duration-badge').innerText = data.duration;
+                document.getElementById('sim-duration-text').innerText = data.duration;
+                
+                // Update bars & dial in simulator
+                document.getElementById('sim-reach-bar').style.width = data.reachPercent;
+                document.getElementById('sim-eng-bar').style.width = data.engPercent;
+                document.getElementById('dial-needle').style.transform = `rotate(${data.needleAngle})`;
+                
+                // 3. Update Chart.js Colors (Highlight active index)
+                const activeIndex = budgetToIndex[budget];
+                
+                if (myReachChart && myPacingChart) {
+                    // Update Reach Chart Colors
+                    // Dataset 0: Min Reach (Red #E63946, muted to light pink/grey)
+                    myReachChart.data.datasets[0].backgroundColor = minReachData.map((_, i) => i === activeIndex ? '#E63946' : '#FCA5A5');
+                    // Dataset 1: Max Reach (Green #2A9D8F, muted to light green)
+                    myReachChart.data.datasets[1].backgroundColor = maxReachData.map((_, i) => i === activeIndex ? '#2A9D8F' : '#99F6E4');
+                    myReachChart.update();
+
+                    // Update Pacing Chart Colors
+                    // Dataset 1: Duration Bar (Navy #1D3557, muted to grey)
+                    myPacingChart.data.datasets[1].backgroundColor = daysData.map((_, i) => i === activeIndex ? '#1D3557' : '#9CA3AF');
+                    // Dataset 0: Daily Budget Line Point (Yellow/Orange #F4A261, active point becomes Red and larger)
+                    myPacingChart.data.datasets[0].pointBackgroundColor = dailyBudgetData.map((_, i) => i === activeIndex ? '#E63946' : '#F4A261');
+                    myPacingChart.data.datasets[0].pointRadius = dailyBudgetData.map((_, i) => i === activeIndex ? 8 : 5);
+                    myPacingChart.update();
+                }
+
+                // Remove animation effect
+                [card, reachSection, pacingSection].forEach(el => {
+                    el.classList.remove('scale-[0.99]', 'opacity-90');
+                });
+            }, 150);
+        }
+
+        // --- Chart.js Initialization Logic ---
+        function wrapLabel(label) {
+            const words = label.split(' ');
+            let lines = [];
+            let currentLine = '';
+            words.forEach(word => {
+                if ((currentLine + word).length > 16) {
+                    if (currentLine) lines.push(currentLine.trim());
+                    currentLine = word + ' ';
+                } else {
+                    currentLine += word + ' ';
+                }
+            });
+            if (currentLine) lines.push(currentLine.trim());
+            return lines;
+        }
+
+        const wrappedLabels = rawLabels.map(wrapLabel);
+
+        const tooltipConfig = {
+            callbacks: {
+                title: function(tooltipItems) {
+                    const item = tooltipItems[0];
+                    let label = item.chart.data.labels[item.dataIndex];
+                    if (Array.isArray(label)) {
+                        return label.join(' ');
+                    } else {
+                        return label;
+                    }
+                }
+            }
+        };
+
+        // Initialize Charts on Load
+        window.onload = function() {
+            const ctxReach = document.getElementById('reachChart').getContext('2d');
+            myReachChart = new Chart(ctxReach, {
+                type: 'bar',
+                data: {
+                    labels: wrappedLabels,
+                    datasets: [
+                        {
+                            label: 'Minimum Est. Reach (คนเห็นขั้นต่ำ)',
+                            data: minReachData,
+                            backgroundColor: '#E63946', // Will be overridden by updateSimulation
+                            borderRadius: 4
+                        },
+                        {
+                            label: 'Maximum Est. Reach (คนเห็นสูงสุด)',
+                            data: maxReachData,
+                            backgroundColor: '#2A9D8F', // Will be overridden by updateSimulation
+                            borderRadius: 4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        tooltip: tooltipConfig,
+                        legend: { position: 'bottom' }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            title: { display: true, text: 'จำนวนคนที่คาดว่าจะเห็นโพสต์ (คน)' },
+                            grid: { borderDash: [5, 5] }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+
+            const ctxPacing = document.getElementById('pacingChart').getContext('2d');
+            myPacingChart = new Chart(ctxPacing, {
+                type: 'bar',
+                data: {
+                    labels: wrappedLabels,
+                    datasets: [
+                        {
+                            type: 'line',
+                            label: 'Avg. Daily Budget (เงินถูกหัก/วัน AUD)',
+                            data: dailyBudgetData,
+                            borderColor: '#F4A261',
+                            backgroundColor: '#F4A261',
+                            borderWidth: 3,
+                            pointRadius: 6,
+                            tension: 0.3,
+                            yAxisID: 'y1'
+                        },
+                        {
+                            type: 'bar',
+                            label: 'Duration (จำนวนวันที่ควรตั้ง)',
+                            data: daysData,
+                            backgroundColor: '#1D3557', // Will be overridden by updateSimulation
+                            borderRadius: 4,
+                            yAxisID: 'y'
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        tooltip: tooltipConfig,
+                        legend: { position: 'bottom' }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            position: 'left',
+                            title: { display: true, text: 'จำนวนวันที่แนะนำให้รันโฆษณา (วัน)' },
+                            grid: { borderDash: [5, 5] }
+                        },
+                        y1: {
+                            beginAtZero: true,
+                            position: 'right',
+                            title: { display: true, text: 'เงินเฉลี่ยที่จ่ายต่อวัน (AUD)' },
+                            grid: { display: false }
+                        },
+                        x: {
+                            grid: { display: false }
+                        }
+                    }
+                }
+            });
+
+            // Trigger the $50 state on initial load to set colors correctly
+            updateSimulation(50);
+        };
+    </script>
+</body>
+</html>
